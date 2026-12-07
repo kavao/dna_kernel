@@ -87,7 +87,7 @@ def normalize_platform(system: str | None = None, machine: str | None = None) ->
     if os_key == "windows" and architecture == "arm64":
         raise RulesyncToolchainError(
             "Unsupported Rulesync platform: Windows / ARM64. "
-            "The fixed Rulesync 15.0.1 assets support Windows x64 only."
+            "The fixed Rulesync 43.20.1 assets support Windows x64 only."
         )
     return f"{os_key}-{architecture}"
 

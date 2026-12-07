@@ -20,7 +20,7 @@ Choose the smallest scope that fits the host repository:
 | Governance | Rule-only plus completion discipline, plan checks, audit logs, and `_workingspace/` | Keeping evidence for completion and work history |
 | Full | Governance plus onboarding, user-locale, and selected helper skills/tools | Multi-person, multi-machine, or multi-tool operation |
 
-Because settings come from one canonical source, switching tools costs less: rules, completion conditions, plan state, and conversation language do not need to be re-explained each time. The current standard targets are `claudecode`, `cursor`, `codexcli`, and `grokcli`. Rulesync 15.0.1 generates `.grok/skills/` for `grokcli`; verify actual Grok Build consumption in the host repository.
+Because settings come from one canonical source, switching tools costs less: rules, completion conditions, plan state, and conversation language do not need to be re-explained each time. The current standard targets are `claudecode`, `cursor`, `codexcli`, and `grokcli`. Rulesync 43.20.1 generates `.grok/skills/` for `grokcli`; verify actual Grok Build consumption in the host repository.
 
 ## Existing project injection
 
@@ -99,7 +99,7 @@ Recommended flow:
 6. Add or merge `.rulesync/` and `rulesync.jsonc`
 7. Add required tools under `tools/kernel/` (approved optional plugins go under `tools/plugins/`)
 8. Update `.gitignore` for rulesync outputs, the Rulesync cache, and `_workingspace/`
-9. Run `python tools/install_rulesync.py` to download and verify Rulesync 15.0.1
+9. Run `python tools/install_rulesync.py` to download and verify Rulesync 43.20.1
 10. Run `python tools/rulesync.py generate --dry-run` and review the output
 11. After approval, back up canonical sources, inject the minimum set, and run `python tools/rulesync.py generate`
 12. Run `dna_kernel_import.py verify`, `python tools/rulesync.py generate --check`, relevant tests, and audit logging
@@ -122,7 +122,7 @@ python tools/rulesync.py generate --check
 uv run python tools/kernel/user_prefs.py sync
 ```
 
-The Python wrapper downloads and verifies the official Rulesync 15.0.1 binary.
+The Python wrapper downloads and verifies the official Rulesync 43.20.1 binary.
 Node.js, npm, pnpm, and Corepack are not required for daily generation. Use the `generate` subcommand to produce outputs, then run `generate --check` and `user_prefs.py sync` **after** `generate`.
 
 Check plan and design-document progress:

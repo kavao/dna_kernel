@@ -83,7 +83,7 @@ dna_kernel/
     en/dna-kernel/           ← English (default display, translation)
     ja/dna-kernel/           ← Japanese (editorial source)
   config/
-    rulesync_toolchain.json  ← pinned Rulesync 15.0.1 assets and SHA-256
+    rulesync_toolchain.json  ← pinned Rulesync 43.20.1 assets and SHA-256
   tools/
     README.md
     install_rulesync.py      ← download and verify the pinned binary
@@ -132,7 +132,7 @@ uv run python tools/kernel/dna_kernel_import.py verify <target-root>
 
 `dna_kernel_import.py` is read-only. It does not write to the host repository before approval; it reports preflight, inventory, index coverage, and dry-run results. After approval, proceed with backup, minimal canonical-source injection, generation, `generate --check`, and audit logging.
 
-Rulesync 15.0.1 is downloaded and verified by the Python wrapper. Node.js, npm, pnpm, and Corepack are not required for daily generation. The downloaded binary is stored under `.tools/` and is not tracked by Git.
+Rulesync 43.20.1 is downloaded and verified by the Python wrapper. Node.js, npm, pnpm, and Corepack are not required for daily generation. The downloaded binary is stored under `.tools/` and is not tracked by Git.
 
 Append an audit log entry:
 

@@ -56,7 +56,7 @@ class RulesyncToolchainTests(unittest.TestCase):
 
     def test_current_configuration_contains_five_fixed_assets(self) -> None:
         config = installer.load_config()
-        self.assertEqual(config["version"], "15.0.1")
+        self.assertEqual(config["version"], "43.20.1")
         self.assertEqual(
             set(config["platforms"]),
             {
@@ -69,7 +69,7 @@ class RulesyncToolchainTests(unittest.TestCase):
         )
         for asset in config["platforms"].values():
             self.assertEqual(len(asset["sha256"]), 64)
-            self.assertTrue(asset["cache_path"].startswith(".tools/rulesync/15.0.1/"))
+            self.assertTrue(asset["cache_path"].startswith(".tools/rulesync/43.20.1/"))
 
     def test_rulesync_config_contains_supported_targets(self) -> None:
         text = (ROOT / "rulesync.jsonc").read_text(encoding="utf-8")
@@ -86,7 +86,7 @@ class RulesyncToolchainTests(unittest.TestCase):
             root = Path(directory)
             config_path = root / "rulesync_toolchain.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
-            completed = CompletedProcess([], 0, stdout="15.0.1\n", stderr="")
+            completed = CompletedProcess([], 0, stdout="43.20.1\n", stderr="")
             with (
                 patch.object(
                     installer.urllib.request,
@@ -115,7 +115,7 @@ class RulesyncToolchainTests(unittest.TestCase):
             root = Path(directory)
             config_path = root / "rulesync_toolchain.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
-            completed = CompletedProcess([], 0, stdout="15.0.1\n", stderr="")
+            completed = CompletedProcess([], 0, stdout="43.20.1\n", stderr="")
             with (
                 patch.object(
                     installer.urllib.request,
@@ -152,7 +152,7 @@ class RulesyncToolchainTests(unittest.TestCase):
                         config_path=config_path,
                         platform_key="linux-x64",
                     )
-            self.assertFalse((root / ".tools/rulesync/15.0.1/linux-x64/rulesync").exists())
+            self.assertFalse((root / ".tools/rulesync/43.20.1/linux-x64/rulesync").exists())
 
     def test_runner_reports_missing_installation(self) -> None:
         config = self._test_config(b"unused")
@@ -172,7 +172,7 @@ class RulesyncToolchainTests(unittest.TestCase):
             root = Path(directory)
             config_path = root / "rulesync_toolchain.json"
             config_path.write_text(json.dumps(config), encoding="utf-8")
-            binary = root / ".tools/rulesync/15.0.1/linux-x64/rulesync"
+            binary = root / ".tools/rulesync/43.20.1/linux-x64/rulesync"
             binary.parent.mkdir(parents=True)
             binary.write_bytes(payload)
             with (
@@ -197,13 +197,13 @@ class RulesyncToolchainTests(unittest.TestCase):
     @staticmethod
     def _test_config(payload: bytes) -> dict[str, object]:
         return {
-            "version": "15.0.1",
+            "version": "43.20.1",
             "release_base_url": "https://example.invalid/rulesync",
             "platforms": {
                 "linux-x64": {
                     "asset": "rulesync-linux-x64",
                     "sha256": hashlib.sha256(payload).hexdigest(),
-                    "cache_path": ".tools/rulesync/15.0.1/linux-x64/rulesync",
+                    "cache_path": ".tools/rulesync/43.20.1/linux-x64/rulesync",
                 }
             },
         }

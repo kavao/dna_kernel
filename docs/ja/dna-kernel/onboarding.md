@@ -20,7 +20,7 @@ dna_kernel には、次の3つの作業モードがあります。
 | Governance | Rule-only + 完了規律、計画検査、査証ログ、`_workingspace/` | 作業の完了根拠と履歴も残したい |
 | Full | Governance + onboarding、user-locale、必要な補助スキル・ツール | 複数人・複数PC・複数AIツールで運用したい |
 
-共通正本から対応targetの設定を生成するため、AIツールを切り替えるたびにルール、完了条件、計画状態、会話言語を説明し直すコストを下げられます。現在の標準targetは `claudecode`、`cursor`、`codexcli`、`grokcli` です。Rulesync 15.0.1は `grokcli` で `.grok/skills/` を生成しますが、実際のGrok Buildの読み込みは導入先で確認します。
+共通正本から対応targetの設定を生成するため、AIツールを切り替えるたびにルール、完了条件、計画状態、会話言語を説明し直すコストを下げられます。現在の標準targetは `claudecode`、`cursor`、`codexcli`、`grokcli` です。Rulesync 43.20.1は `grokcli` で `.grok/skills/` を生成しますが、実際のGrok Buildの読み込みは導入先で確認します。
 
 ## 既存プロジェクト注入モード
 
@@ -99,7 +99,7 @@ LLMは、既存知識を採用・統合・参照化・除外・保留に分類�
 6. `.rulesync/` と `rulesync.jsonc` を追加または統合する
 7. `tools/kernel/` に必要なツールを置く（任意プラグインは承認後に `tools/plugins/`）
 8. `.gitignore` に rulesync 生成物、Rulesync キャッシュ、`_workingspace/` の扱いを追記する
-9. `python tools/install_rulesync.py` で Rulesync 15.0.1 を取得・検証する
+9. `python tools/install_rulesync.py` で Rulesync 43.20.1 を取得・検証する
 10. `python tools/rulesync.py generate --dry-run` で生成内容を確認する
 11. 了承後にバックアップ、正本注入、`python tools/rulesync.py generate` を実行する
 12. `dna_kernel_import.py verify`、`python tools/rulesync.py generate --check`、関連テスト、監査ログを実行する
@@ -122,7 +122,7 @@ python tools/rulesync.py generate --check
 uv run python tools/kernel/user_prefs.py sync
 ```
 
-Rulesync は v15.0.1 の公式単体バイナリを Python ラッパーが取得・検証します。
+Rulesync は v43.20.1 の公式単体バイナリを Python ラッパーが取得・検証します。
 日常の生成には Node.js、npm、pnpm、Corepack は不要です。生成には `generate` サブコマンドを使い、`generate` の**後**に `generate --check` と `user_prefs.py sync` を実行します。
 
 計画書・設計書の進捗確認:

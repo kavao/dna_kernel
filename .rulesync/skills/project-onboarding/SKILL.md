@@ -17,7 +17,7 @@ targets: ["*"]
 - **Governance**: Rule-only に完了規律、計画検査、査証ログ、`_workingspace/` を追加
 - **Full**: Governance に `project-onboarding`、`user-locale`、必要な補助スキル・ツールを追加。`tools/plugins/` の任意機能は標準プロファイル外として個別承認する。
 
-Codex、Claude Code、Cursor、Grok Build等を切り替えるときのルール・完了条件・作業状態の再説明を減らすことが導入効果である。Rulesync 15.0.1の標準targetには `grokcli` があり `.grok/skills/` を生成するが、実際のGrok Buildの読み込みは導入先で確認する。
+Codex、Claude Code、Cursor、Grok Build等を切り替えるときのルール・完了条件・作業状態の再説明を減らすことが導入効果である。Rulesync 43.20.1の標準targetには `grokcli` があり `.grok/skills/` を生成するが、実際のGrok Buildの読み込みは導入先で確認する。
 
 ## 標準読込順
 
@@ -143,7 +143,7 @@ python tools/rulesync.py generate --check
 2. `.rulesync/` と `rulesync.jsonc` を追加または統合する。
 3. `tools/kernel/` に必要なコアツールを置く。承認済みの任意プラグインがある場合だけ `tools/plugins/` に置く。
 4. `.gitignore` に rulesync 生成物と `_workingspace/` の扱いを追記する。
-5. `python tools/install_rulesync.py` で Rulesync 15.0.1 を取得・検証する。
+5. `python tools/install_rulesync.py` で Rulesync 43.20.1 を取得・検証する。
 6. `python tools/rulesync.py generate --dry-run` を実行し、結果を提示する。
 7. 了承後に `python tools/rulesync.py generate` と `python tools/rulesync.py generate --check` を実行する。
 8. `uv run python tools/kernel/user_prefs.py sync` で会話言語副本を再生成する。

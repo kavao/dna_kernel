@@ -42,12 +42,12 @@
 
 ## Rulesync 固定版ツールチェーン
 
-Rulesync 15.0.1 の公式単体バイナリを Python 標準ライブラリで取得・検証し、Node.js を使わずに実行します。
+Rulesync 43.20.1 の公式単体バイナリを Python 標準ライブラリで取得・検証し、Node.js を使わずに実行します。
 
 - `config/rulesync_toolchain.json` — OS・CPU 別の資産、URL、SHA-256、キャッシュ先
 - `install_rulesync.py` — 初回取得、SHA-256 検証、`--version` 検証、`--force` 再取得
 - `rulesync.py` — 検証済みローカルバイナリへ CLI 引数と終了コードを透過
-- キャッシュ先: `.tools/rulesync/15.0.1/`（Git 管理外）
+- キャッシュ先: `.tools/rulesync/43.20.1/`（Git 管理外）
 
 日常の生成は次の順で行います。
 
@@ -90,4 +90,4 @@ uv run python tools/kernel/dna_kernel_import.py verify <target-root>
 - 主要なkernelツールはPython `>=3.11` の標準ライブラリだけで動作し、uvは任意です。
 - `python` と `uv run python` はどちらでも実行できます。`uv run python` は uv が管理するプロジェクト環境と `pyproject.toml` のPython条件（`>=3.11`）で実行し、`python` は素のインタプリタで実行します。`install_rulesync.py`・`rulesync.py` のように早期に使うツールは `python` を、`init.py` や `kernel/` 配下の運用ツールは `uv run python` を既定の例として示しています。
 - Rulesyncの初回取得・版更新にはネットワークが必要ですが、日常の生成にNode.js、npm、pnpm、Corepackは必要ありません。
-- 現在の標準targetは `claudecode`、`cursor`、`codexcli`、`grokcli` です。Rulesync 15.0.1は `grokcli` で `.grok/skills/` を生成しますが、実際のGrok Buildの読み込みは導入先で確認します。
+- 現在の標準targetは `claudecode`、`cursor`、`codexcli`、`grokcli` です。Rulesync 43.20.1は `grokcli` で `.grok/skills/` を生成しますが、実際のGrok Buildの読み込みは導入先で確認します。

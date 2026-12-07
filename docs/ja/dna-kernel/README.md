@@ -84,7 +84,7 @@ dna_kernel/
     en/dna-kernel/           ← 英語（表示デフォルト・対訳）
     ja/dna-kernel/           ← 日本語（編集正本）
   config/
-    rulesync_toolchain.json  ← Rulesync 15.0.1 の固定資産・SHA-256
+    rulesync_toolchain.json  ← Rulesync 43.20.1 の固定資産・SHA-256
   tools/
     README.md
     install_rulesync.py      ← 固定版バイナリの取得・検証
@@ -133,7 +133,7 @@ uv run python tools/kernel/dna_kernel_import.py verify <target-root>
 
 `dna_kernel_import.py` は読み取り専用です。承認前に既存リポジトリへ書き込まず、preflight・棚卸し・索引案・dry-runの結果を提示します。承認後はバックアップ、正本への最小注入、生成、`generate --check`、監査ログの順で進めます。
 
-Rulesync は v15.0.1 の公式単体バイナリを Python ラッパーで取得・検証します。日常の生成に Node.js、npm、pnpm、Corepack は必要ありません。取得物は `.tools/` に保存され、Git 管理されません。
+Rulesync は v43.20.1 の公式単体バイナリを Python ラッパーで取得・検証します。日常の生成に Node.js、npm、pnpm、Corepack は必要ありません。取得物は `.tools/` に保存され、Git 管理されません。
 
 査証ログ追記:
 
