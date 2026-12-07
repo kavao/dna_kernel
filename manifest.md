@@ -34,7 +34,7 @@
 - Python `>=3.11` が基盤で、主要なkernelツールは標準ライブラリのみで動作します。
 - uvは推奨実行補助ですが任意です。Node.js、npm、pnpm、Corepackは日常のRulesync生成に必要ありません。
 - Rulesync単体バイナリとネットワークは初回取得・版更新時に必要で、取得後は`.tools/`のキャッシュを利用します。
-- 現在の標準targetは `claudecode`、`cursor`、`codexcli`、`grokcli` です。Rulesync 15.0.1の `grokcli` は `.grok/skills/` を生成しますが、実際のGrok Buildの読み込みは導入先で確認します。
+- 現在の標準targetは `claudecode`、`cursor`、`codexcli`、`grokcli` です。Rulesync 43.20.1の `grokcli` は `.grok/skills/` を生成しますが、実際のGrok Buildの読み込みは導入先で確認します。
 
 ## .rulesync/rules/（概念・ガバナンスの正本）
 
@@ -80,7 +80,7 @@ Rulesync は Node.js や npm に依存せず、Python ラッパーから固定�
 
 | ファイル | 役割 | 導入先での配置先 |
 |----------|------|--------------------------|
-| `config/rulesync_toolchain.json` | Rulesync 15.0.1 の資産・SHA-256・OS/CPU 対応表 | `config/rulesync_toolchain.json` |
+| `config/rulesync_toolchain.json` | Rulesync 43.20.1 の資産・SHA-256・OS/CPU 対応表 | `config/rulesync_toolchain.json` |
 | `tools/install_rulesync.py` | 固定版バイナリの取得・ハッシュ・バージョン検証 | `tools/install_rulesync.py` |
 | `tools/rulesync.py` | 検証済みローカルバイナリの CLI ラッパー | `tools/rulesync.py` |
 
